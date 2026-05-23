@@ -1,0 +1,11 @@
+{
+    "actorSpecification": 1,
+    "name": "eu-property-auctions-scraper",
+    "title": "EU Property Auctions Aggregator",
+    "description": "Scrapes judicial real estate auctions from official EU government portals: Italy (astegiudiziarie.it, PVP), Germany (zvg-portal.de), Spain (subastas.boe.es), France (encheres-publiques.com), Netherlands (openbareverkopen.nl). Returns unified schema with investment scoring.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "dockerfile": "../Dockerfile",
+    "environmentVariables": {}
+}

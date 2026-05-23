@@ -1,0 +1,8 @@
+{
+    "countries": ["IT","DE","ES"],
+    "propertyTypes": ["residential","commercial"],
+    "minBasePrice": 0,
+    "maxResultsPerCountry": 100,
+    "enableScoring": true,
+    "proxyConfig": { "useApifyProxy": true }
+}

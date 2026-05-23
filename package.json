@@ -1,0 +1,16 @@
+{
+  "name": "eu-property-auctions-scraper",
+  "version": "1.0.0",
+  "description": "Aggregator for judicial real estate auctions across major EU countries",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test src/test.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0-rc.12",
+    "got-scraping": "^4.0.0"
+  }
+}

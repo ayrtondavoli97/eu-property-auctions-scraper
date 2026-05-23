@@ -1,0 +1,59 @@
+{
+    "title": "EU Property Auctions Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "countries": {
+            "title": "Countries to scrape",
+            "type": "array",
+            "description": "Which EU countries to include. Each pulls from the official judicial auctions portal.",
+            "editor": "select",
+            "items": { "type": "string", "enum": ["IT","DE","ES","FR","NL"] },
+            "default": ["IT","DE","ES"],
+            "uniqueItems": true
+        },
+        "propertyTypes": {
+            "title": "Property types filter",
+            "type": "array",
+            "description": "Filter by property type. Empty = all types.",
+            "editor": "select",
+            "items": { "type": "string", "enum": ["residential","commercial","industrial","land","garage","other"] },
+            "default": ["residential","commercial"]
+        },
+        "minBasePrice": {
+            "title": "Minimum base auction price (EUR)",
+            "type": "integer",
+            "description": "Skip auctions with base price below this threshold.",
+            "default": 0,
+            "minimum": 0
+        },
+        "maxBasePrice": {
+            "title": "Maximum base auction price (EUR)",
+            "type": "integer",
+            "description": "Skip auctions with base price above this threshold. 0 = no max.",
+            "default": 0,
+            "minimum": 0
+        },
+        "maxResultsPerCountry": {
+            "title": "Max results per country",
+            "type": "integer",
+            "description": "Cap on auctions to fetch per country (controls compute time).",
+            "default": 200,
+            "minimum": 10,
+            "maximum": 5000
+        },
+        "enableScoring": {
+            "title": "Compute investment score (0-100)",
+            "type": "boolean",
+            "description": "Compute a heuristic investment attractiveness score per auction based on price vs regional averages, time-to-auction, property type. Adds ~5-10% to runtime.",
+            "default": true
+        },
+        "proxyConfig": {
+            "title": "Proxy configuration",
+            "type": "object",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true }
+        }
+    },
+    "required": ["countries"]
+}
